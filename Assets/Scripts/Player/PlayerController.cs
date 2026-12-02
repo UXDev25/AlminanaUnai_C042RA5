@@ -2,7 +2,14 @@ using UnityEngine;
 
 public class PlayerController : MonoBehaviour
 {
-    void Start()
+	// -- COMPONENTS --
+
+
+	// -- VARIABLES --
+
+	public bool IsCrouching { get; set; }
+	public bool IsGrounded { get; private set; }
+	void Start()
     {
     }
 
@@ -10,6 +17,11 @@ public class PlayerController : MonoBehaviour
     {
         
     }
+
+	public void Jump() 
+	{
+	
+	}
 
 	/*void CamMove()
 	{
