@@ -4,81 +4,86 @@ using UnityEngine.InputSystem;
 
 public class InputHandler : MonoBehaviour
 {
-	private PlayerController playerController;
-
 	public Vector2 MoveInput { get; private set; }
-	public Vector2 LookInput { get; private set; }
 	public bool IsSprinting { get; private set; }
 
 	// -- EVENTS --
+
+	public event Action JumpPressed;
+	public event Action CrouchPressed;
+	public event Action DiePressed;
+	public event Action InteractPressed;
+
+	//
 	public InputAction moveAction;
+	public InputAction sprintAction;
 	public InputAction jumpAction;
 	public InputAction crouchAction;
+	public InputAction dieAction;
+	public InputAction interactAction;
 
-	private void Start() 
+	private void Awake() 
 	{
-		playerController = GetComponent<PlayerController>();
-
+		Cursor.lockState = CursorLockMode.Locked;
 		moveAction = InputSystem.actions.FindAction("Move");
 		jumpAction = InputSystem.actions.FindAction("Jump");
 		crouchAction = InputSystem.actions.FindAction("Crouch");
+		dieAction = InputSystem.actions.FindAction("Die");
+		sprintAction = InputSystem.actions.FindAction("Sprint");
 	}
 
 	private void OnEnable()
 	{
 		moveAction.performed += OnMove;
 		moveAction.canceled += OnMove;
+		sprintAction.performed += OnSprint;
+		sprintAction.canceled += OnSprint;
 		jumpAction.performed += OnJump;
 		crouchAction.performed += OnCrouch;
+		dieAction.performed += OnDie;
+		interactAction.performed += OnInteract;
 	}
 
+	private void OnDisable()
+	{
+		moveAction.performed -= OnMove;
+		moveAction.canceled -= OnMove;
+		sprintAction.performed -= OnSprint;
+		sprintAction.canceled -= OnSprint;
+		jumpAction.performed -= OnJump;
+		crouchAction.performed -= OnCrouch;
+		dieAction.performed -= OnDie;
+		interactAction.performed -= OnInteract;
+	}
 
-	public void OnMove(InputAction.CallbackContext context) => MoveInput = context.ReadValue<Vector2>();
-	
-	public void OnLook(InputAction.CallbackContext context) => LookInput = context.ReadValue<Vector2>();
+	public void OnMove(InputAction.CallbackContext context) 
+	{
+		MoveInput = context.ReadValue<Vector2>();
+		print(MoveInput);
+	} 
 
 	public void OnSprint(InputAction.CallbackContext context)
 	{
-		if (context.started)
-		{
-			IsSprinting = true;
-		}
-		else if (context.canceled)
-		{
-			IsSprinting = false;
-		}
+		IsSprinting = context.ReadValue<bool>();
 	}
 
 	public void OnJump(InputAction.CallbackContext context)
 	{
-		if (playerController.IsGrounded) playerController.Jump();
+		JumpPressed?.Invoke();
 	}
 
 	public void OnCrouch(InputAction.CallbackContext context)
 	{
-		playerController.IsCrouching =! playerController.IsCrouching;
+		CrouchPressed?.Invoke();
 	}
 
-	/*public void OnInteract(InputAction.CallbackContext context)
+	public void OnDie(InputAction.CallbackContext context)
 	{
-		if (context.performed && hittedObjectInfo.collider != null && !inventory.IsItemOnHand())
-		{
-			if (hittedObjectInfo.collider.TryGetComponent<InteractiveItem>(out var interactive))
-			{
-				interactive.Interact(this);
-			}
-		}
-		else if (context.performed && hittedObjectInfo.collider != null && inventory.IsItemOnHand())
-		{
-			print("...las. Se oyen tan solas...");
-			inventory?.Placing();
-		}
+		DiePressed?.Invoke();
 	}
 
-	
-
-	
-	*/
-
-
+	public void OnInteract(InputAction.CallbackContext context)
+	{
+		InteractPressed?.Invoke();
+	}
 }

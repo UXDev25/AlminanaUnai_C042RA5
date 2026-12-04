@@ -1,52 +1,84 @@
+using Unity.VisualScripting.FullSerializer;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.Windows;
 
 public class PlayerController : MonoBehaviour
 {
 	// -- COMPONENTS --
+	CharacterController controller;
+	private InputHandler input;
+
+    // -- VARIABLES --
+
+    private float verticalSpeed = 10f;
+	[SerializeField] float gravity = -16f;
+
+	private Vector3 MoveDirection;
+	[SerializeField] float maxSpeed = 15f;
+	[SerializeField] float acceleration = 0.5f;
+	[SerializeField] float deceleration = 1f;
 
 
-	// -- VARIABLES --
-
-	public bool IsCrouching { get; set; }
-	public bool IsGrounded { get; private set; }
-	void Start()
-    {
-    }
-
-    void Update()
+	private void OnEnable()
     {
         
     }
 
-	public void Jump() 
+    private void OnDisable()
+    {
+        
+    }
+
+	void Start()
 	{
+		controller = GetComponent<CharacterController>();
+		input = GetComponent<InputHandler>();
+	}
+
+	void Update()
+    {
+
+		ApplyGravity();
+		MoveDirection = GetMoveDirection();
+		Vector3 velocity = MoveDirection * maxSpeed;
+		velocity.y = verticalSpeed;
+		controller.Move(velocity * Time.deltaTime);
+		
+	}
+
+	private void ApplyGravity()
+	{
+		if (controller.isGrounded && verticalSpeed < 0f)
+			verticalSpeed = -2f;
+
+		verticalSpeed += gravity * Time.deltaTime;
+	}
+
+	private Vector3 GetMoveDirection()
+	{
+		Vector2 inputValue = input.MoveInput;
+
+		// Només la part horitzontal de la càmera
+		Vector3 forward = Camera.main.transform.forward;
+		forward.y = 0f;
+		forward.Normalize();
+		Vector3 right = Camera.main.transform.right;
+		right.y = 0f;
+		right.Normalize();
+
+		Vector3 direction = forward * inputValue.y + right * inputValue.x;
+		return Vector3.ClampMagnitude(direction, 1f);
+	}
+
+
+	public void OnJump() 
+	{
+	
+	} 
+	public void OnMove() 
+	{ 
 	
 	}
 
-	/*void CamMove()
-	{
-		float horCam = playerInputs.cameraAction.ReadValue<Vector2>().x;
-		float VerCam = cameraAction.ReadValue<Vector2>().y;
-
-		if (horCam != 0)
-		{
-			Quaternion spin = Quaternion.Euler(0, horCam * lm.playerData.sensibility, 0);
-			rb.MoveRotation(rb.rotation * spin);
-		}
-
-		if (VerCam != 0 && (lm.wheelController.currentWheelState == EWheelState.normal || (lm.wheelController.currentWheelState == EWheelState.maxDown && VerCam > 0) ||
-		   (lm.wheelController.currentWheelState == EWheelState.maxUp && VerCam < 0)))
-		{
-			cameraHolder.Rotate(Vector3.left * VerCam * lm.playerData.sensibility);
-			float angle = (cameraHolder.localEulerAngles.x - VerCam * lm.playerData.sensibility + 360) % 360;
-
-			if (angle > 180)
-			{
-				angle -= 360;
-			}
-
-			angle = Mathf.Clamp(angle, -90, 90);
-			cameraHolder.localEulerAngles = Vector3.right * angle;
-		}
-	}*/
 }
