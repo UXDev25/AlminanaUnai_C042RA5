@@ -1,0 +1,221 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!319 &31900000
+AvatarMask:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: LegMask
+  m_Mask: 01000000000000000000000001000000010000000000000000000000000000000000000001000000010000000000000000000000
+  m_Elements:
+  - m_Path: 
+    m_Weight: 1
+  - m_Path: atlas
+    m_Weight: 1
+  - m_Path: axis
+    m_Weight: 1
+  - m_Path: c3
+    m_Weight: 1
+  - m_Path: c4
+    m_Weight: 1
+  - m_Path: c5
+    m_Weight: 1
+  - m_Path: c6
+    m_Weight: 1
+  - m_Path: c7
+    m_Weight: 1
+  - m_Path: clavical01
+    m_Weight: 1
+  - m_Path: coccyx
+    m_Weight: 1
+  - m_Path: disks
+    m_Weight: 1
+  - m_Path: jaw0
+    m_Weight: 1
+  - m_Path: jaw1
+    m_Weight: 1
+  - m_Path: jteeth01
+    m_Weight: 1
+  - m_Path: l1
+    m_Weight: 1
+  - m_Path: l02
+    m_Weight: 1
+  - m_Path: l2
+    m_Weight: 1
+  - m_Path: l3
+    m_Weight: 1
+  - m_Path: l4
+    m_Weight: 1
+  - m_Path: l5
+    m_Weight: 1
+  - m_Path: lfemur
+    m_Weight: 1
+  - m_Path: lfibula
+    m_Weight: 1
+  - m_Path: lfoot
+    m_Weight: 1
+  - m_Path: lhand
+    m_Weight: 1
+  - m_Path: lhumorus
+    m_Weight: 1
+  - m_Path: lpatella
+    m_Weight: 1
+  - m_Path: lradius
+    m_Weight: 1
+  - m_Path: ltibia
+    m_Weight: 1
+  - m_Path: lulna
+    m_Weight: 1
+  - m_Path: mixamorig:Hips
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:LeftUpLeg
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot/mixamorig:LeftToeBase
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:LeftUpLeg/mixamorig:LeftLeg/mixamorig:LeftFoot/mixamorig:LeftToeBase/mixamorig:LeftToe_End
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:RightUpLeg
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot/mixamorig:RightToeBase
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:RightUpLeg/mixamorig:RightLeg/mixamorig:RightFoot/mixamorig:RightToeBase/mixamorig:RightToe_End
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2/mixamorig:LeftHandIndex3
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:LeftShoulder/mixamorig:LeftArm/mixamorig:LeftForeArm/mixamorig:LeftHand/mixamorig:LeftHandIndex1/mixamorig:LeftHandIndex2/mixamorig:LeftHandIndex3/mixamorig:LeftHandIndex4
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:Neck/mixamorig:Head/mixamorig:HeadTop_End
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2/mixamorig:RightHandIndex3
+    m_Weight: 1
+  - m_Path: mixamorig:Hips/mixamorig:Spine/mixamorig:Spine1/mixamorig:Spine2/mixamorig:RightShoulder/mixamorig:RightArm/mixamorig:RightForeArm/mixamorig:RightHand/mixamorig:RightHandIndex1/mixamorig:RightHandIndex2/mixamorig:RightHandIndex3/mixamorig:RightHandIndex4
+    m_Weight: 1
+  - m_Path: oscoxael
+    m_Weight: 1
+  - m_Path: oscoxaer
+    m_Weight: 1
+  - m_Path: rfemur
+    m_Weight: 1
+  - m_Path: rfibula
+    m_Weight: 1
+  - m_Path: rfoot
+    m_Weight: 1
+  - m_Path: rhand
+    m_Weight: 1
+  - m_Path: rhumorus
+    m_Weight: 1
+  - m_Path: rib1
+    m_Weight: 1
+  - m_Path: rib2
+    m_Weight: 1
+  - m_Path: rib3
+    m_Weight: 1
+  - m_Path: rib4
+    m_Weight: 1
+  - m_Path: rib5
+    m_Weight: 1
+  - m_Path: rib6
+    m_Weight: 1
+  - m_Path: rib7
+    m_Weight: 1
+  - m_Path: rib8
+    m_Weight: 1
+  - m_Path: rib9
+    m_Weight: 1
+  - m_Path: rib10
+    m_Weight: 1
+  - m_Path: rib11
+    m_Weight: 1
+  - m_Path: rib12
+    m_Weight: 1
+  - m_Path: rpatella
+    m_Weight: 1
+  - m_Path: rradius
+    m_Weight: 1
+  - m_Path: rtibia
+    m_Weight: 1
+  - m_Path: rulna
+    m_Weight: 1
+  - m_Path: sacrum02
+    m_Weight: 1
+  - m_Path: scapula01
+    m_Weight: 1
+  - m_Path: scapula02
+    m_Weight: 1
+  - m_Path: skull01
+    m_Weight: 1
+  - m_Path: sternum01
+    m_Weight: 1
+  - m_Path: Sterum_cartilage
+    m_Weight: 1
+  - m_Path: sympubis01
+    m_Weight: 1
+  - m_Path: t02
+    m_Weight: 1
+  - m_Path: t2
+    m_Weight: 1
+  - m_Path: t3
+    m_Weight: 1
+  - m_Path: t4
+    m_Weight: 1
+  - m_Path: t5
+    m_Weight: 1
+  - m_Path: t6
+    m_Weight: 1
+  - m_Path: t7
+    m_Weight: 1
+  - m_Path: t8
+    m_Weight: 1
+  - m_Path: t9
+    m_Weight: 1
+  - m_Path: t10
+    m_Weight: 1
+  - m_Path: t11
+    m_Weight: 1
+  - m_Path: t12
+    m_Weight: 1
+  - m_Path: teeth
+    m_Weight: 1
