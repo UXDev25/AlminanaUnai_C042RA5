@@ -11,7 +11,7 @@ public class PlayerController : MonoBehaviour
 
     // -- VARIABLES --
 
-    private float verticalSpeed = 10f;
+    public float VerticalSpeed { get; private set; }
 	[SerializeField] float gravity = -16f;
 
 	private Vector3 MoveDirection;
@@ -19,10 +19,14 @@ public class PlayerController : MonoBehaviour
 	[SerializeField] float acceleration = 0.5f;
 	[SerializeField] float deceleration = 1f;
 
+	public float realSpeed { get; private set; }
+	public bool IsCrouching { get; private set; }
+	public bool IsGrounded { get; private set; }
+
 
 	private void OnEnable()
     {
-        
+        InputHandler.CrouchPressed += 
     }
 
     private void OnDisable()
@@ -38,21 +42,21 @@ public class PlayerController : MonoBehaviour
 
 	void Update()
     {
-
 		ApplyGravity();
 		MoveDirection = GetMoveDirection();
 		Vector3 velocity = MoveDirection * maxSpeed;
-		velocity.y = verticalSpeed;
+		realSpeed = velocity.magnitude;
+		velocity.y = VerticalSpeed;
 		controller.Move(velocity * Time.deltaTime);
 		
 	}
 
 	private void ApplyGravity()
 	{
-		if (controller.isGrounded && verticalSpeed < 0f)
-			verticalSpeed = -2f;
+		if (controller.isGrounded && VerticalSpeed < 0f)
+			VerticalSpeed = -2f;
 
-		verticalSpeed += gravity * Time.deltaTime;
+		VerticalSpeed += gravity * Time.deltaTime;
 	}
 
 	private Vector3 GetMoveDirection()
@@ -80,5 +84,6 @@ public class PlayerController : MonoBehaviour
 	{ 
 	
 	}
+
 
 }

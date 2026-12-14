@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.LowLevel;
 
 public class InputHandler : MonoBehaviour
 {
@@ -9,10 +10,10 @@ public class InputHandler : MonoBehaviour
 
 	// -- EVENTS --
 
-	public event Action JumpPressed;
-	public event Action CrouchPressed;
-	public event Action DiePressed;
-	public event Action InteractPressed;
+	public static event Action JumpPressed;
+	public static event Action CrouchPressed;
+	public static event Action DiePressed;
+	public static event Action InteractPressed;
 
 	//
 	public InputAction moveAction;
@@ -64,7 +65,8 @@ public class InputHandler : MonoBehaviour
 
 	public void OnSprint(InputAction.CallbackContext context)
 	{
-		IsSprinting = context.ReadValue<bool>();
+		if (context.performed) IsSprinting = true;
+		if (context.canceled) IsSprinting = false;
 	}
 
 	public void OnJump(InputAction.CallbackContext context)
@@ -74,7 +76,8 @@ public class InputHandler : MonoBehaviour
 
 	public void OnCrouch(InputAction.CallbackContext context)
 	{
-		CrouchPressed?.Invoke();
+		if (context.performed) IsSprinting = true;
+		if (context.canceled) IsSprinting = false;
 	}
 
 	public void OnDie(InputAction.CallbackContext context)
